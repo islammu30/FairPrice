@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FairPrice | Freelance Fair Price Calculator</title>
+  <meta name="description" content="Calculate fair, profitable freelance rates based on your skills, time and expenses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-word" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-project" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol><symbol id="i-client" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></svg>
+
+  <header class="navbar" id="home">
+    <div class="container navbar-inner">
+      <a class="logo" href="#home"><span class="logo-mark">F</span>FairPrice</a>
+      <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#calculator">Pricing Calculator</a>
+        <a href="#about">About</a>
+        <a class="btn btn-primary" href="#calculator">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Your Skills Have Value. <em>Know Your Worth.</em></h1>
+          <p class="hero-sub">Stop guessing your freelance rates. Calculate fair, profitable prices that reflect your skills, time, and expenses.</p>
+          <form class="search" id="professionSearch" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <label class="visually-hidden" for="professionInput">Your profession</label>
+            <input type="text" id="professionInput" list="professions" placeholder="What do you do? e.g. Designers">
+            <datalist id="professions">
+              <option value="Developers"></option><option value="Designers"></option><option value="Content Writers"></option><option value="Digital Marketers"></option><option value="Consultants"></option>
+            </datalist>
+            <button type="submit" class="btn btn-lime">Calculate Your Fair Price</button>
+          </form>
+          <div class="tags" aria-label="Popular professions">
+          <button type="button" class="tag" data-model="hourly">Developers</button>
+          <button type="button" class="tag" data-model="project">Designers</button>
+          <button type="button" class="tag" data-model="word">Content Writers</button>
+          <button type="button" class="tag" data-model="client">Digital Marketers</button>
+          <button type="button" class="tag" data-model="daily">Consultants</button>
+          </div>
+          <a class="hero-link" href="#how">How It Works &rarr;</a>
+        </div>
+
+        <figure class="quote">
+          <figcaption>Example quote &middot; Landing page design</figcaption>
+          <p class="quote-price">$840</p>
+          <p class="quote-note">Suggested price</p>
+          <ul>
+            <li><span>Your time (24 h)</span><strong>$600</strong></li>
+            <li><span>Expenses</span><strong>$80</strong></li>
+            <li><span>Profit margin</span><strong>$160</strong></li>
+          </ul>
+          <div class="quote-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <h2>How It Works</h2>
+        <p class="lead">Three steps from guesswork to a price you can defend.</p>
+        <ol class="steps">
+        <li class="step"><span class="step-num">1</span><h3>Choose Your Pricing Model</h3><p>Pick how you want to charge: by hour, day, word, project or client.</p></li>
+        <li class="step"><span class="step-num">2</span><h3>Enter Your Financial Details</h3><p>Add your income goal, monthly expenses and how much you can work.</p></li>
+        <li class="step"><span class="step-num">3</span><h3>Discover Your Fair Price</h3><p>See your minimum and suggested price, profit and hourly rate.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-white" id="models">
+      <div class="container">
+        <h2>Pricing Models</h2>
+        <p class="lead">Different work calls for different pricing. Pick the one that fits.</p>
+        <div class="info-grid">
+        <a class="info-card" href="#calculator" data-model="hourly"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><h3>Per Hour</h3><p>Bill the time you work. Suits ongoing tasks, support and open-ended scope.</p><span class="card-link">Use this model &rarr;</span></a>
+        <a class="info-card" href="#calculator" data-model="daily"><svg class="icon" aria-hidden="true"><use href="#i-day"></use></svg><h3>Per Day</h3><p>Charge a day rate for workshops, sprints and on-site work.</p><span class="card-link">Use this model &rarr;</span></a>
+        <a class="info-card" href="#calculator" data-model="word"><svg class="icon" aria-hidden="true"><use href="#i-word"></use></svg><h3>Per Word</h3><p>Price content by length, so clients know the cost up front.</p><span class="card-link">Use this model &rarr;</span></a>
+        <a class="info-card" href="#calculator" data-model="project"><svg class="icon" aria-hidden="true"><use href="#i-project"></use></svg><h3>Per Project - Fixed</h3><p>Agree a single fee for defined deliverables, with expenses and complexity in view.</p><span class="card-link">Use this model &rarr;</span></a>
+        <a class="info-card" href="#calculator" data-model="client"><svg class="icon" aria-hidden="true"><use href="#i-client"></use></svg><h3>Per Client</h3><p>Set a price for one client, with their category and any discount.</p><span class="card-link">Use this model &rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <h2>Pricing Calculator</h2>
+        <p class="lead">Choose a model, add your numbers and calculate.</p>
+        <form class="calculator" id="calculatorForm" novalidate>
+          <input type="hidden" id="pricingModel" name="pricingModel" value="hourly">
+          <div class="model-picker" role="group" aria-label="Pricing model">
+          <button type="button" class="model-card is-selected" id="hourlyCard" data-model="hourly" aria-pressed="true" aria-controls="hourlySection">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span class="model-name">Per Hour</span>
+            <span class="model-hint">When the scope may change.</span>
+          </button>
+          <button type="button" class="model-card" id="dailyCard" data-model="daily" aria-pressed="false" aria-controls="dailySection">
+            <svg class="icon" aria-hidden="true"><use href="#i-day"></use></svg>
+            <span class="model-name">Per Day</span>
+            <span class="model-hint">When clients book full days.</span>
+          </button>
+          <button type="button" class="model-card" id="wordCard" data-model="word" aria-pressed="false" aria-controls="wordSection">
+            <svg class="icon" aria-hidden="true"><use href="#i-word"></use></svg>
+            <span class="model-name">Per Word</span>
+            <span class="model-hint">For writing and translation.</span>
+          </button>
+          <button type="button" class="model-card" id="projectCard" data-model="project" aria-pressed="false" aria-controls="projectSection">
+            <svg class="icon" aria-hidden="true"><use href="#i-project"></use></svg>
+            <span class="model-name">Per Project - Fixed</span>
+            <span class="model-hint">One job, one clear price.</span>
+          </button>
+          <button type="button" class="model-card" id="clientCard" data-model="client" aria-pressed="false" aria-controls="clientSection">
+            <svg class="icon" aria-hidden="true"><use href="#i-client"></use></svg>
+            <span class="model-name">Per Client</span>
+            <span class="model-hint">A rate for a specific client.</span>
+          </button>
+          </div>
+
+          <div class="calc-grid">
+            <div class="panel">
+          <div class="model-section fields" id="hourlySection">
+            <h3>Hourly details</h3>
+            <div class="field">
+              <label for="hourlyRateInput">Hourly rate</label>
+              <input type="number" id="hourlyRateInput" name="hourlyRateInput" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="estimatedHours">Estimated hours</label>
+              <input type="number" id="estimatedHours" name="estimatedHours" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+          </div>
+          <div class="model-section fields" id="dailySection" hidden>
+            <h3>Daily details</h3>
+            <div class="field">
+              <label for="dailyRateInput">Daily rate</label>
+              <input type="number" id="dailyRateInput" name="dailyRateInput" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="estimatedDays">Estimated days</label>
+              <input type="number" id="estimatedDays" name="estimatedDays" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+          </div>
+          <div class="model-section fields" id="wordSection" hidden>
+            <h3>Per word details</h3>
+            <div class="field">
+              <label for="wordRateInput">Rate per word</label>
+              <input type="number" id="wordRateInput" name="wordRateInput" placeholder="0.00" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="wordCount">Word count</label>
+              <input type="number" id="wordCount" name="wordCount" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+          </div>
+          <div class="model-section fields" id="projectSection" hidden>
+            <h3>Fixed project details</h3>
+            <div class="field">
+              <label for="fixedProjectPrice">Fixed project price</label>
+              <input type="number" id="fixedProjectPrice" name="fixedProjectPrice" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="projectExpenses">Project expenses</label>
+              <input type="number" id="projectExpenses" name="projectExpenses" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="projectComplexity">Project complexity</label>
+              <select id="projectComplexity" name="projectComplexity">
+                <option value="simple">Simple</option>
+                <option value="medium">Medium</option>
+                <option value="complex">Complex</option>
+              </select>
+            </div>
+          </div>
+          <div class="model-section fields" id="clientSection" hidden>
+            <h3>Client details</h3>
+            <div class="field">
+              <label for="clientName">Client name</label>
+              <input type="text" id="clientName" name="clientName" placeholder="Client or company">
+            </div>
+            <div class="field">
+              <label for="clientCategory">Client category</label>
+              <select id="clientCategory" name="clientCategory">
+                <option value="individual">Individual</option>
+                <option value="startup">Startup</option>
+                <option value="business">Business</option>
+                <option value="enterprise">Enterprise</option>
+                <option value="nonprofit">Charity / NGO</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="clientPrice">Client price</label>
+              <input type="number" id="clientPrice" name="clientPrice" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="clientDiscount">Discount (%)</label>
+              <input type="number" id="clientDiscount" name="clientDiscount" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+          </div>
+            <div class="fields">
+              <h3>Your finances</h3>
+            <div class="field">
+              <label for="monthlyIncome">Monthly income goal</label>
+              <input type="number" id="monthlyIncome" name="monthlyIncome" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="monthlyExpenses">Monthly expenses</label>
+              <input type="number" id="monthlyExpenses" name="monthlyExpenses" placeholder="0" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="workingHours">Working hours per day</label>
+              <input type="number" id="workingHours" name="workingHours" placeholder="6" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="workingDays">Working days per month</label>
+              <input type="number" id="workingDays" name="workingDays" placeholder="20" min="0" step="any" inputmode="decimal">
+            </div>
+            </div>
+              <p class="error" id="errorMessage" role="alert"></p>
+              <div class="actions">
+                <button type="button" class="btn btn-primary btn-grow" id="calculateBtn">Calculate</button>
+                <button type="reset" class="btn btn-ghost" id="resetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="results" aria-live="polite">
+              <div class="result result-main">
+                <span class="result-label">Suggested price</span>
+                <output class="result-value" id="suggestedPrice">&mdash;</output>
+              </div>
+              <div class="result-grid">
+            <div class="result">
+              <span class="result-label">Minimum price</span>
+              <output class="result-value" id="minimumPrice">&mdash;</output>
+            </div>
+            <div class="result">
+              <span class="result-label">Net profit</span>
+              <output class="result-value" id="netProfit">&mdash;</output>
+            </div>
+            <div class="result">
+              <span class="result-label">Hourly rate</span>
+              <output class="result-value" id="hourlyRate">&mdash;</output>
+            </div>
+            <div class="result">
+              <span class="result-label">Urgent price</span>
+              <output class="result-value" id="urgentPrice">&mdash;</output>
+            </div>
+            <div class="result">
+              <span class="result-label">Revision price</span>
+              <output class="result-value" id="revisionPrice">&mdash;</output>
+            </div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn-ghost" id="urgentBtn">Urgent price</button>
+                <button type="button" class="btn btn-ghost" id="revisionBtn">Revision price</button>
+                <button type="button" class="btn btn-ghost" id="printBtn">Print</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-white" id="about">
+      <div class="container why">
+        <div>
+          <h2>Why FairPrice?</h2>
+          <p class="lead">Built for developers, designers, writers, marketers and every independent professional.</p>
+        </div>
+        <ul class="why-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg><div><h3>Stop Underpricing Your Work</h3><p>Start from what you need to earn, not from what others happen to charge.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg><div><h3>Understand Your Real Expenses</h3><p>Software, equipment, internet and taxes all belong in your rate.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><div><h3>Protect Your Profit</h3><p>Know your lowest acceptable price before you negotiate.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><div><h3>Price Your Services Confidently</h3><p>Send quotes you can explain and stand behind.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Your next quote should be a fair one.</h2>
+        <p>Take a few minutes to find the price your work deserves.</p>
+        <a class="btn btn-lime" href="#calculator">Calculate Your Fair Price</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">&copy; FairPrice &middot; Freelance Fair Price Calculator</div>
+  </footer>
+
+  <script src="js/calculator.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
