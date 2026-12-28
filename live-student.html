@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <script src="static/js/agora-rtm-sdk-1.5.1.js"></script>
+    <link rel="stylesheet" href="static/css/live-student.css"/>
+    <link rel="stylesheet" href="static/css/live-theme.css"/>
+</head>
+<body>
+<header>
+    <div class="brand">🎓 Fair<span>Price</span> Live</div>
+    <div class="room-info">
+        <div class="dot"></div>
+        Room: <strong id="room-label">—</strong>
+    </div>
+    <div class="status-pills">
+        <div class="status-pill screen-pill" id="screen-pill">🖥️ Screen Share</div>
+        <div class="status-pill pdf-pill" id="pdf-pill">📄 PDF Shared</div>
+    </div>
+    <div style="font-size:13px; color: var(--muted);">🎒 <span id="my-name-header">Student</span></div>
+</header>
+
+<div class="video-area">
+    <video id="teacher-video" autoplay playsinline></video>
+
+    <div class="teacher-label">
+        <span class="teacher-badge">LIVE</span>
+        <span>Teacher's Stream</span>
+    </div>
+
+    <!-- Teacher-enforced mute notice -->
+    <div id="muted-banner"></div>
+
+    <!-- Student's own PiP -->
+    <div id="self-video-wrap">
+        <video id="self-video" autoplay playsinline muted></video>
+        <div class="self-label" id="self-label">You</div>
+    </div>
+
+    <div class="my-badge">
+        <div class="student-dot"></div>
+        <span id="my-name-badge">You</span>
+    </div>
+
+    <div id="connecting-overlay">
+        <div class="ring"></div>
+        <div class="overlay-title">Joining session…</div>
+        <div class="overlay-sub" id="connect-status">Connecting to the room</div>
+    </div>
+
+    <div id="ended-overlay">
+        <div class="ended-icon">🎓</div>
+        <div class="ended-title">Session Ended</div>
+        <div class="ended-sub">The teacher has ended this session.</div>
+        <button class="btn-home" onclick="window.location='live.html'">← Back to Home</button>
+    </div>
+</div>
+
+<div id="controls">
+    <button class="ctrl-btn" id="cam-btn" onclick="toggleCamera()" title="Toggle Camera">
+        📷 <span class="ctrl-label">Camera</span>
+    </button>
+    <button class="ctrl-btn" id="mic-btn" onclick="toggleMic()" title="Toggle Mic">
+        🎙 <span class="ctrl-label">Mic</span>
+    </button>
+    <button class="ctrl-btn" id="hand-btn" onclick="toggleHand()" title="Raise / Lower Hand">
+        ✋ <span class="ctrl-label">Hand</span>
+    </button>
+    <button class="ctrl-btn" id="leave-btn" onclick="leaveSession()" title="Leave">
+        📞 <span class="ctrl-label">Leave</span>
+    </button>
+</div>
+
+<div id="toast"></div>
+
+<script src="static/js/live-student.js"></script>
+</body>
+</html>

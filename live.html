@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="static/css/live.css"/>
+    <link rel="stylesheet" href="static/css/live-theme.css"/>
+</head>
+<body>
+<div class="page">
+   
+    <div class="card">
+        <div class="role-tabs">
+            <button class="role-tab active" onclick="switchTab('teacher')">Mentor</button>
+            <button class="role-tab" onclick="switchTab('student')">freelancer</button>
+        </div>
+
+        <!-- TEACHER PANEL -->
+        <div class="panel active" id="teacher-panel">
+            <h1>Start a Session</h1>
+            <p class="sub">Create a room — your students will join via the link you share.</p>
+
+            <div class="field">
+                <label>Your Name</label>
+                <input type="text" id="teacher-name" placeholder="e.g. Mr. Ahmed" />
+            </div>
+
+            <div class="field">
+                <label>Session Name (optional)</label>
+                <input type="text" id="session-name" placeholder="e.g. Math Class — Chapter 5" />
+            </div>
+
+            <button class="btn btn-primary" onclick="startSession()">🚀 Start Session</button>
+
+            <div class="info-box">
+                📡 You'll broadcast your camera & mic. Students can watch and raise their hand to speak.
+            </div>
+        </div>
+
+        <!-- STUDENT PANEL -->
+        <div class="panel" id="student-panel">
+            <h1>Join a Session</h1>
+            <p class="sub">Paste the room link your teacher shared, or enter the Room ID.</p>
+
+            <div class="field">
+                <label>Your Name</label>
+                <input type="text" id="student-name" placeholder="e.g. Sara Mohammed" />
+            </div>
+
+            <div class="field">
+                <label>Room ID</label>
+                <input type="text" id="room-input" placeholder="e.g. class-abc123" />
+            </div>
+
+            <button class="btn btn-primary" onclick="joinAsStudent()">▶ Join Session</button>
+
+            <div class="info-box green">
+                🎒 You'll see the teacher's stream. You can raise your hand to request to speak.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="static/js/live.js"></script>
+</body>
+</html>

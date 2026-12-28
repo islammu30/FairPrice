@@ -1,0 +1,18 @@
+/* FairPrice colors and navbar for the calculator page */
+:root { --bg-canvas: #f5f7f4; --bg-subtle: #f5f7f4; --bg-hover: #edf5ef; --bg-selected: #edf5ef; --bg-hero-result: #111713; --text-primary: #202923; --text-secondary: #566159; --text-muted: #667069; --border-hairline: #dfe5de; --border-strong: #c9d3ca; --border-selected: #176b4a; --accent-primary: #176b4a; --accent-primary-hover: #104b36; --accent-primary-soft: #dcefdc; --accent-hero-label: #d9f36a; --font-sans: Manrope, "Segoe UI", sans-serif; --green: #176b4a; --lime: #d9f36a; }
+body { background: var(--bg-canvas); font-family: var(--font-sans); }
+.nav a[aria-current]:not(.btn) { color: var(--green); }
+.app-shell { max-width: 1160px; margin: 0 auto; padding: 0 20px 72px; }
+/* dark page banner, like the home hero, stretched to full width */
+.app-header { margin: 0 0 40px; padding: 56px 0; border: 0; border-radius: 0; background: #111713; box-shadow: 0 0 0 100vmax #111713; clip-path: inset(0 -100vmax); }
+.app-title { font-size: clamp(32px, 4.5vw, 48px); font-weight: 800; letter-spacing: -.035em; color: #fff; }
+.app-subtitle { color: #c8d1ca; font-size: 17px; }
+.brand-mark { background: #d9f36a; color: #111713; }
+.panel, .pricing-card { border: 1px solid var(--border-hairline); border-radius: 24px; box-shadow: 0 8px 28px rgba(17, 23, 19, .07); }
+.pricing-card.is-selected { border: 2px solid var(--green); }
+.section-title, .panel-title { font-weight: 800; }
+.btn { min-height: 46px; border-radius: 999px; font-weight: 700; }
+.form-control { min-height: 46px; border-radius: 12px; }
+.hero-result-card { border-radius: 20px; }
+.hero-result-value { color: #d9f36a; }
+@media print { .navbar, .footer { display: none; } .app-header { background: none; box-shadow: none; padding: 0 0 16px; } .app-title, .app-subtitle { color: #111713; } .hero-result-value { color: inherit; } }

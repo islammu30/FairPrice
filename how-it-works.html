@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works | FairPrice</title>
+  <meta name="description" content="How FairPrice turns your income goal, expenses and working time into a freelance price.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/how-it-works.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-word" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-project" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol><symbol id="i-client" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></svg>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">F</span>FairPrice</a>
+      <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html" aria-current="page">How It Works</a>
+        <a href="calculator.html">Pricing Calculator</a>
+        <a href="live-student.html">Live sessions</a>
+        <a href="developers.html">Mentors</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-profile" href="profile.html" title="My profile"><svg class="icon" aria-hidden="true"><use href="#i-client"></use></svg><span>My profile</span></a>
+        <a class="btn btn-primary" href="auth.html">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero page-hero">
+      <div class="container">
+        <h1>How It Works</h1>
+        <p class="hero-sub">Three steps take you from guesswork to a price you can explain to any client.</p>
+        <a class="btn btn-lime" href="calculator.html">Calculate Your Fair Price</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Three steps</h2>
+        <p class="lead">Have your monthly expenses and income goal at hand before you start.</p>
+        <ol class="timeline">
+          <li class="step"><span class="step-num">1</span><div><h3>Choose Your Pricing Model</h3><p>Pick how you want to charge: by hour, day, word, project or client. The form changes to ask only for what that model needs.</p></div></li>
+          <li class="step"><span class="step-num">2</span><div><h3>Enter Your Financial Details</h3><p>Add your monthly income goal, monthly expenses, working hours per day and working days per month.</p></div></li>
+          <li class="step"><span class="step-num">3</span><div><h3>Discover Your Fair Price</h3><p>Select Calculate to see your suggested price, minimum price, net profit and hourly rate.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <h2>What each model asks for</h2>
+        <p class="lead">Select a model to see what you will need to fill in.</p>
+        <div class="model-picker" role="group" aria-label="Pricing model">
+          <button type="button" class="model-card is-selected" data-model="hourly" aria-pressed="true" aria-controls="hourlyInfo">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span class="model-name">Per Hour</span>
+            <span class="model-hint">When the scope may change.</span>
+          </button>
+          <button type="button" class="model-card" data-model="daily" aria-pressed="false" aria-controls="dailyInfo">
+            <svg class="icon" aria-hidden="true"><use href="#i-day"></use></svg>
+            <span class="model-name">Per Day</span>
+            <span class="model-hint">When clients book full days.</span>
+          </button>
+          <button type="button" class="model-card" data-model="word" aria-pressed="false" aria-controls="wordInfo">
+            <svg class="icon" aria-hidden="true"><use href="#i-word"></use></svg>
+            <span class="model-name">Per Word</span>
+            <span class="model-hint">For writing and translation.</span>
+          </button>
+          <button type="button" class="model-card" data-model="project" aria-pressed="false" aria-controls="projectInfo">
+            <svg class="icon" aria-hidden="true"><use href="#i-project"></use></svg>
+            <span class="model-name">Per Project - Fixed</span>
+            <span class="model-hint">One job, one clear price.</span>
+          </button>
+          <button type="button" class="model-card" data-model="client" aria-pressed="false" aria-controls="clientInfo">
+            <svg class="icon" aria-hidden="true"><use href="#i-client"></use></svg>
+            <span class="model-name">Per Client</span>
+            <span class="model-hint">A rate for a specific client.</span>
+          </button>
+        </div>
+        <div class="model-info" id="hourlyInfo">
+          <div><h3>Per Hour</h3><p>Good for support, maintenance and ongoing tasks where the amount of work is hard to fix in advance.</p></div>
+          <div><h4>You enter</h4><ul class="chips"><li>Hourly rate</li><li>Estimated hours</li></ul></div>
+        </div>
+        <div class="model-info" id="dailyInfo">
+          <div><h3>Per Day</h3><p>Good for workshops, sprints and on-site work.</p></div>
+          <div><h4>You enter</h4><ul class="chips"><li>Daily rate</li><li>Estimated days</li></ul></div>
+        </div>
+        <div class="model-info" id="wordInfo">
+          <div><h3>Per Word</h3><p>Good for content where the client wants to know the cost from the length.</p></div>
+          <div><h4>You enter</h4><ul class="chips"><li>Rate per word</li><li>Word count</li></ul></div>
+        </div>
+        <div class="model-info" id="projectInfo">
+          <div><h3>Per Project - Fixed</h3><p>Good for work with defined deliverables, such as a landing page.</p></div>
+          <div><h4>You enter</h4><ul class="chips"><li>Fixed project price</li><li>Project expenses</li><li>Project complexity</li></ul></div>
+        </div>
+        <div class="model-info" id="clientInfo">
+          <div><h3>Per Client</h3><p>Good when the price depends on who you are working for.</p></div>
+          <div><h4>You enter</h4><ul class="chips"><li>Client name</li><li>Client category</li><li>Client price</li><li>Discount (%)</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container why">
+        <div>
+          <h2>Reading your results</h2>
+          <p class="lead">Each number answers a different question before you send a quote.</p>
+        </div>
+        <dl class="terms">
+          <div><dt>Suggested price</dt><dd>The price to put in your quote.</dd></div>
+          <div><dt>Minimum price</dt><dd>The lowest you should accept when you negotiate.</dd></div>
+          <div><dt>Net profit</dt><dd>What you keep after your costs.</dd></div>
+          <div><dt>Hourly rate</dt><dd>What the price means for each hour you work, so you can compare jobs.</dd></div>
+          <div><dt>Urgent price</dt><dd>What to charge when the client needs the work sooner.</dd></div>
+          <div><dt>Revision price</dt><dd>What to charge for changes beyond the agreed work.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to price your next job?</h2>
+        <p>Take a few minutes to find the price your work deserves.</p>
+        <a class="btn btn-lime" href="calculator.html">Open the calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">&copy; FairPrice &middot; Freelance Fair Price Calculator</div>
+  </footer>
+
+  <script src="src/presentation/how-it-works-page.js"></script>
+  <script src="src/domain/user.js"></script>
+  <script src="src/infrastructure/storage.js"></script>
+  <script src="src/application/auth-service.js"></script>
+  <script src="src/presentation/navbar.js"></script>
+  <script src="src/presentation/nav-menu.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

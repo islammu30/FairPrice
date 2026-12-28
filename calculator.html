@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate fair freelance project rates across hourly, daily, per-word, fixed-project, and custom client pricing models.">
+    <title>Pricing Calculator | FairPrice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="calc/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="calc/theme.css">
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true"><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-word" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-project" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol><symbol id="i-client" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></svg><header class="navbar" id="home">
+    <div class="container navbar-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">F</span>FairPrice</a>
+      <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="calculator.html" aria-current="page">Pricing Calculator</a>
+        <a href="live-student.html">Live sessions</a>
+        <a href="developers.html">Mentors</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-profile" href="profile.html" title="My profile"><svg class="icon" aria-hidden="true"><use href="#i-client"></use></svg><span>My profile</span></a>
+        <a class="btn btn-primary" href="auth.html">Get Started</a>
+      </nav>
+    </div>
+  </header>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="brand-group">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="8" y1="11" x2="10" y2="11"></line>
+                        <line x1="14" y1="11" x2="16" y2="11"></line>
+                        <line x1="8" y1="15" x2="10" y2="15"></line>
+                        <line x1="14" y1="15" x2="16" y2="15"></line>
+                        <line x1="8" y1="19" x2="16" y2="19"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="app-title">Freelance Fair Price Calculator</h1>
+                    <p class="app-subtitle">Choose a pricing model, enter project details, and build a sustainable quote.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="printBtn" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    <span>Print Quote</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <form id="calculatorForm" novalidate>
+                <!-- Hidden storage for selected pricing model -->
+                <input type="hidden" id="pricingModel" name="pricingModel" value="hourly">
+
+                <!-- Pricing Selection Cards -->
+                <section class="model-picker-section" aria-labelledby="modelPickerHeading">
+                    <div class="section-heading-row">
+                        <h2 id="modelPickerHeading" class="section-title">1. Select Pricing Model</h2>
+                        <span class="section-caption">Choose one billing structure for this quote</span>
+                    </div>
+
+                    <div class="pricing-cards-grid" role="group" aria-label="Pricing models">
+                        <button type="button" id="hourlyCard" class="pricing-card is-selected" data-model="hourly" aria-pressed="true" aria-controls="hourlySection">
+                            <span class="pricing-card-top">
+                                <span class="pricing-card-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                                    </svg>
+                                </span>
+                                <span class="pricing-card-check" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            </span>
+                            <span class="pricing-card-title">Per Hour</span>
+                            <span class="pricing-card-desc">Bill by hourly rate and estimated project hours.</span>
+                        </button>
+
+                        <button type="button" id="dailyCard" class="pricing-card" data-model="daily" aria-pressed="false" aria-controls="dailySection">
+                            <span class="pricing-card-top">
+                                <span class="pricing-card-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                </span>
+                                <span class="pricing-card-check" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            </span>
+                            <span class="pricing-card-title">Per Day</span>
+                            <span class="pricing-card-desc">Charge a day rate across committed working days.</span>
+                        </button>
+
+                        <button type="button" id="wordCard" class="pricing-card" data-model="word" aria-pressed="false" aria-controls="wordSection">
+                            <span class="pricing-card-top">
+                                <span class="pricing-card-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="8" y1="13" x2="16" y2="13"></line>
+                                        <line x1="8" y1="17" x2="13" y2="17"></line>
+                                    </svg>
+                                </span>
+                                <span class="pricing-card-check" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            </span>
+                            <span class="pricing-card-title">Per Word</span>
+                            <span class="pricing-card-desc">Ideal for writing, editing, and translation deliverables.</span>
+                        </button>
+
+                        <button type="button" id="projectCard" class="pricing-card" data-model="fixed" aria-pressed="false" aria-controls="projectSection">
+                            <span class="pricing-card-top">
+                                <span class="pricing-card-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                                    </svg>
+                                </span>
+                                <span class="pricing-card-check" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            </span>
+                            <span class="pricing-card-title">Per Project - Fixed</span>
+                            <span class="pricing-card-desc">Quote a flat fee with expenses and complexity tier.</span>
+                        </button>
+
+                        <button type="button" id="clientCard" class="pricing-card" data-model="client" aria-pressed="false" aria-controls="clientSection">
+                            <span class="pricing-card-top">
+                                <span class="pricing-card-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                </span>
+                                <span class="pricing-card-check" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            </span>
+                            <span class="pricing-card-title">Per Client</span>
+                            <span class="pricing-card-desc">Tailor a custom client quote with optional discount.</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Two-Column Workspace -->
+                <div class="workspace-grid">
+                    <!-- Left Column: Inputs -->
+                    <div class="inputs-column">
+                        <section class="panel" aria-labelledby="modelInputsHeading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 id="modelInputsHeading" class="panel-title">2. Project Pricing Inputs</h2>
+                                    <p class="panel-subtitle">Fields below adapt to your selected pricing model.</p>
+                                </div>
+                                <span class="panel-tag">Active Model</span>
+                            </div>
+
+                            <!-- 1. Per Hour Section -->
+                            <div id="hourlySection" class="model-section" aria-hidden="false">
+                                <div class="form-grid">
+                                    <div class="field-group">
+                                        <label for="hourlyRateInput" class="field-label">Hourly Rate</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-prefix">$</span>
+                                            <input type="number" id="hourlyRateInput" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 65.00">
+                                        </div>
+                                        <span class="field-hint">Your base charge per billable hour.</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="estimatedHours" class="field-label">Estimated Hours</label>
+                                        <div class="input-wrapper">
+                                            <input type="number" id="estimatedHours" class="form-control has-suffix" min="0" step="0.25" placeholder="e.g. 20">
+                                            <span class="input-suffix">hrs</span>
+                                        </div>
+                                        <span class="field-hint">Expected hours required to complete the work.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Per Day Section -->
+                            <div id="dailySection" class="model-section is-hidden" aria-hidden="true">
+                                <div class="form-grid">
+                                    <div class="field-group">
+                                        <label for="dailyRateInput" class="field-label">Daily Rate</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-prefix">$</span>
+                                            <input type="number" id="dailyRateInput" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 450.00">
+                                        </div>
+                                        <span class="field-hint">Your base rate for one working day.</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="estimatedDays" class="field-label">Estimated Days</label>
+                                        <div class="input-wrapper">
+                                            <input type="number" id="estimatedDays" class="form-control has-suffix" min="0" step="0.5" placeholder="e.g. 5">
+                                            <span class="input-suffix">days</span>
+                                        </div>
+                                        <span class="field-hint">Total project days booked with the client.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. Per Word Section -->
+                            <div id="wordSection" class="model-section is-hidden" aria-hidden="true">
+                                <div class="form-grid">
+                                    <div class="field-group">
+                                        <label for="wordRateInput" class="field-label">Rate per Word</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-prefix">$</span>
+                                            <input type="number" id="wordRateInput" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 0.15">
+                                        </div>
+                                        <span class="field-hint">Charge per written, edited, or translated word.</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="wordCount" class="field-label">Word Count</label>
+                                        <div class="input-wrapper">
+                                            <input type="number" id="wordCount" class="form-control" min="0" step="1" placeholder="e.g. 2500">
+                                        </div>
+                                        <span class="field-hint">Total number of words in the deliverable.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. Per Project - Fixed Section -->
+                            <div id="projectSection" class="model-section is-hidden" aria-hidden="true">
+                                <div class="form-grid">
+                                    <div class="field-group">
+                                        <label for="fixedProjectPrice" class="field-label">Fixed Project Price</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-prefix">$</span>
+                                            <input type="number" id="fixedProjectPrice" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 1500.00">
+                                        </div>
+                                        <span class="field-hint">Base flat fee before expenses and complexity.</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="projectExpenses" class="field-label">Project Expenses</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-prefix">$</span>
+                                            <input type="number" id="projectExpenses" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 200.00">
+                                        </div>
+                                        <span class="field-hint">Direct costs such as assets, licenses, or tools.</span>
+                                    </div>
+                                    <div class="field-group is-full">
+                                        <label for="projectComplexity" class="field-label">Project Complexity</label>
+                                        <select id="projectComplexity" class="form-control">
+                                            <option value="simple">Simple</option>
+                                            <option value="medium">Medium</option>
+                                            <option value="complex">Complex</option>
+                                        </select>
+                                        <span class="field-hint">Adjusts suggested pricing based on technical scope and risk.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 5. Per Client Section -->
+                            <div id="clientSection" class="model-section is-hidden" aria-hidden="true">
+                                <div class="form-grid">
+                                    <div class="field-group">
+                                        <label for="clientName" class="field-label">Client Name</label>
+                                        <input type="text" id="clientName" class="form-control" placeholder="e.g. Acme Studio">
+                                        <span class="field-hint">Client or organization name for this quote.</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="clientCategory" class="field-label">Client Category</label>
+                                        <select id="clientCategory" class="form-control">
+                                            <option value="Individual">Individual</option>
+                                            <option value="Startup">Startup</option>
+                                            <option value="Small Business">Small Business</option>
+                                            <option value="Enterprise">Enterprise</option>
+                                        </select>
+                                        <span class="field-hint">Descriptive classification only.</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="clientPrice" class="field-label">Client Price</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-prefix">$</span>
+                                            <input type="number" id="clientPrice" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 2200.00">
+                                        </div>
+                                        <span class="field-hint">Custom quoted price for this client.</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="clientDiscount" class="field-label">Client Discount</label>
+                                        <div class="input-wrapper">
+                                            <input type="number" id="clientDiscount" class="form-control has-suffix" min="0" max="100" step="0.5" placeholder="e.g. 10">
+                                            <span class="input-suffix">%</span>
+                                        </div>
+                                        <span class="field-hint">Optional percentage discount from 0 to 100.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Common Inputs Panel -->
+                        <section class="panel" aria-labelledby="commonInputsHeading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 id="commonInputsHeading" class="panel-title">3. Monthly Capacity &amp; Baseline</h2>
+                                    <p class="panel-subtitle">Provide your income target, fixed costs, and availability for effective rate insights.</p>
+                                </div>
+                                <span class="panel-tag">Optional</span>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="field-group">
+                                    <label for="monthlyIncome" class="field-label">Monthly Income Target</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="monthlyIncome" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 5000.00">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label for="monthlyExpenses" class="field-label">Monthly Expenses</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="monthlyExpenses" class="form-control has-prefix" min="0" step="0.01" placeholder="e.g. 1200.00">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label for="workingHours" class="field-label">Working Hours / Day</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="workingHours" class="form-control has-suffix" min="0" step="0.5" placeholder="e.g. 6">
+                                        <span class="input-suffix">hrs</span>
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label for="workingDays" class="field-label">Working Days / Month</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="workingDays" class="form-control has-suffix" min="0" step="1" placeholder="e.g. 20">
+                                        <span class="input-suffix">days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Validation Error Message -->
+                        <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+
+                        <!-- Primary Actions -->
+                        <div class="action-bar">
+                            <button type="button" id="calculateBtn" class="btn btn-primary">Calculate Fair Price</button>
+                            <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Results Dashboard -->
+                    <aside class="results-column" aria-labelledby="resultsHeading">
+                        <section class="panel results-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 id="resultsHeading" class="panel-title">Quote Summary</h2>
+                                    <p class="panel-subtitle">Calculated pricing breakdown for this proposal.</p>
+                                </div>
+                            </div>
+
+                            <div class="hero-result-card">
+                                <p class="hero-result-label">Suggested Price</p>
+                                <p id="suggestedPrice" class="hero-result-value">$0.00</p>
+                                <p class="hero-result-note">Recommended client-facing quote based on your selected model.</p>
+                            </div>
+
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <p class="metric-label">Minimum Price</p>
+                                    <p id="minimumPrice" class="metric-value">$0.00</p>
+                                </div>
+                                <div class="metric-card">
+                                    <p class="metric-label">Net Profit</p>
+                                    <p id="netProfit" class="metric-value is-profit">$0.00</p>
+                                </div>
+                                <div class="metric-card is-wide">
+                                    <p class="metric-label">Effective Hourly Rate</p>
+                                    <p id="hourlyRate" class="metric-value">N/A</p>
+                                </div>
+                            </div>
+
+                            <div class="addons-divider" role="presentation"></div>
+
+                            <div class="addons-header">
+                                <h3 class="addons-title">Optional Adjustments</h3>
+                            </div>
+
+                            <div class="addons-grid">
+                                <div class="addon-card">
+                                    <div>
+                                        <p class="metric-label">Urgent Price</p>
+                                        <p id="urgentPrice" class="addon-value">$0.00</p>
+                                    </div>
+                                    <button type="button" id="urgentBtn" class="btn btn-ghost-tool">Apply Urgent</button>
+                                </div>
+                                <div class="addon-card">
+                                    <div>
+                                        <p class="metric-label">Revision Price</p>
+                                        <p id="revisionPrice" class="addon-value">$0.00</p>
+                                    </div>
+                                    <button type="button" id="revisionBtn" class="btn btn-ghost-tool">Add Revision</button>
+                                </div>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+            </form>
+        </main>
+
+        
+    </div>
+
+    <!-- Frontend Card & Section Switching Only (ES5, no calculation logic) -->
+    <footer class="footer">
+    <div class="container">&copy; FairPrice &middot; Freelance Fair Price Calculator</div>
+  </footer>
+    <script>
+        (function () {
+            var MODEL_CONFIG = [
+                { model: 'hourly', cardId: 'hourlyCard', sectionId: 'hourlySection' },
+                { model: 'daily', cardId: 'dailyCard', sectionId: 'dailySection' },
+                { model: 'word', cardId: 'wordCard', sectionId: 'wordSection' },
+                { model: 'fixed', cardId: 'projectCard', sectionId: 'projectSection' },
+                { model: 'client', cardId: 'clientCard', sectionId: 'clientSection' }
+            ];
+
+            function dispatchChangeEvent(element) {
+                var evt;
+                if (!element) {
+                    return;
+                }
+                if (typeof Event === 'function') {
+                    evt = new Event('change', { bubbles: true });
+                } else {
+                    evt = document.createEvent('Event');
+                    evt.initEvent('change', true, true);
+                }
+                element.dispatchEvent(evt);
+            }
+
+            function selectPricingModel(modelKey, shouldNotify) {
+                var pricingModelInput = document.getElementById('pricingModel');
+                var i;
+                var item;
+                var cardEl;
+                var sectionEl;
+                var isActive;
+
+                for (i = 0; i < MODEL_CONFIG.length; i++) {
+                    item = MODEL_CONFIG[i];
+                    isActive = item.model === modelKey;
+                    cardEl = document.getElementById(item.cardId);
+                    sectionEl = document.getElementById(item.sectionId);
+
+                    if (cardEl) {
+                        if (isActive) {
+                            cardEl.className = 'pricing-card is-selected';
+                            cardEl.setAttribute('aria-pressed', 'true');
+                        } else {
+                            cardEl.className = 'pricing-card';
+                            cardEl.setAttribute('aria-pressed', 'false');
+                        }
+                    }
+
+                    if (sectionEl) {
+                        if (isActive) {
+                            sectionEl.className = 'model-section';
+                            sectionEl.setAttribute('aria-hidden', 'false');
+                        } else {
+                            sectionEl.className = 'model-section is-hidden';
+                            sectionEl.setAttribute('aria-hidden', 'true');
+                        }
+                    }
+                }
+
+                if (pricingModelInput) {
+                    pricingModelInput.value = modelKey;
+                    if (shouldNotify) {
+                        dispatchChangeEvent(pricingModelInput);
+                    }
+                }
+            }
+
+            function handleCardClick(event) {
+                var card = event.currentTarget;
+                var modelKey = card.getAttribute('data-model');
+                if (modelKey) {
+                    selectPricingModel(modelKey, true);
+                }
+            }
+
+            function bindCardSelection() {
+                var i;
+                var cardEl;
+                var resetBtn = document.getElementById('resetBtn');
+                var pricingModelInput = document.getElementById('pricingModel');
+                var initialModel = pricingModelInput && pricingModelInput.value
+                    ? pricingModelInput.value
+                    : 'hourly';
+
+                for (i = 0; i < MODEL_CONFIG.length; i++) {
+                    cardEl = document.getElementById(MODEL_CONFIG[i].cardId);
+                    if (cardEl) {
+                        cardEl.addEventListener('click', handleCardClick);
+                    }
+                }
+
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', function () {
+                        selectPricingModel('hourly', true);
+                    });
+                }
+
+                selectPricingModel(initialModel, false);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindCardSelection);
+            } else {
+                bindCardSelection();
+            }
+        }());
+    </script>
+
+    <!-- Required Script Load Order -->
+    <script src="calc/pricing.js"></script>
+    <script src="calc/calculator.js"></script>
+    <script src="calc/features.js"></script>
+    <script src="src/domain/user.js"></script>
+  <script src="src/infrastructure/storage.js"></script>
+  <script src="src/application/auth-service.js"></script>
+  <script src="src/presentation/navbar.js"></script>
+  <script src="src/presentation/nav-menu.js"></script>
+  <script src="src/main.js"></script>
+    <script>
+        // calculator.html#daily opens with that model selected ("project" is "fixed" here)
+        document.addEventListener('DOMContentLoaded', function () {
+            var model = location.hash.slice(1).replace('project', 'fixed');
+            var card = /^[a-z]+$/.test(model) && document.querySelector('.pricing-card[data-model="' + model + '"]');
+            if (card) card.click();
+        });
+    </script>
+</body>
+</html>

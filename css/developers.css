@@ -1,0 +1,51 @@
+/* Developers / mentors page (builds on style.css) */
+.nav a[aria-current="page"]:not(.btn) { color: var(--green); box-shadow: 0 2px 0 var(--green); }
+.page-hero { padding: 72px 0; }
+
+.notice { margin: 0 0 24px; padding: 12px 16px; border: 1px dashed #9bb0a4; border-radius: var(--radius-sm); background: var(--white); color: var(--muted); font-size: 14px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filter { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.filter:hover { border-color: var(--green); }
+.filter.is-active { background: var(--green); border-color: var(--green); color: var(--white); }
+.mentor-search { width: 280px; max-width: 100%; height: 46px; padding: 0 18px; border: 1px solid #c7d0c8; border-radius: 999px; background: var(--white); color: var(--text); font: inherit; }
+.count { color: var(--muted); font-size: 14px; }
+
+.mentor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mentor-card { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); transition: border-color .2s, transform .2s; }
+.mentor-card:hover { border-color: var(--green); transform: translateY(-3px); }
+.mentor-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.mentor-head h3 { margin: 0; }
+.avatar { display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--green); color: var(--lime); font-size: 20px; font-weight: 800; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.mentor-role { margin: 0; color: var(--green); font-size: 14px; font-weight: 700; }
+.mentor-card > p { color: var(--muted); font-size: 15px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 14px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.skills li { padding: 4px 12px; border-radius: 999px; background: #edf5ef; font-size: 13px; font-weight: 600; }
+.mentor-card .btn { margin-top: auto; }
+.empty { padding: 40px; text-align: center; color: var(--muted); }
+
+.modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; display: flex; padding: 20px; overflow-y: auto; background: rgba(17, 23, 19, .65); }
+.modal-box { position: relative; width: 100%; max-width: 640px; margin: auto; padding: 32px; border-radius: 24px; background: var(--white); box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
+.modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+.modal-box .mentor-head { padding-right: 40px; }
+.modal-box h4 { margin: 20px 0 8px; font-size: 14px; }
+.modal-box .skills { margin-bottom: 0; }
+.modal-box ul.plain { margin: 0; padding-left: 20px; }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.details div { min-width: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg); }
+.details dt { color: var(--muted); font-size: 13px; font-weight: 600; }
+.details dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
+.modal-box .actions { margin-top: 24px; }
+body.modal-open { overflow: hidden; }
+
+@media (max-width: 1024px) { .mentor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .page-hero { padding: 48px 0; }
+  .mentor-grid, .details { grid-template-columns: minmax(0, 1fr); }
+  .mentor-search { width: 100%; }
+  .modal { padding: 10px; }
+  .modal-box { padding: 24px 18px; }
+}
